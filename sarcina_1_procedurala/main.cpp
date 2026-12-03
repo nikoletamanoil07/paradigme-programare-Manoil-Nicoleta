@@ -70,6 +70,8 @@ int main() {
     double a, b;
     int n;
 
+
+    
     cout << "INTEGRARE NUMERICA - REGULA TRAPEZELOR\n";
     cout << "Functia folosita: f(x) = x^2\n\n";
 
