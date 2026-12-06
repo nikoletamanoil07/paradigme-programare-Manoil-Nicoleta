@@ -7,20 +7,42 @@ double f(double x) {
 }
 // Citirea si validarea datelor
 void citeste_date(double &a, double &b, int &n) {
-    cout << "Introduceti limita a: ";
-    cin >> a;
-    cout << "Introduceti limita b: ";
-    cin >> b;
-    cout << "Introduceti numarul de diviziuni n: ";
-    cin >> n;
-    while (a >= b || n <= 0) {
-        cout << "\nDate incorecte! Introduceti din nou.\n";
-        cout << "a = ";
-        cin >> a;
-        cout << "b = ";
-        cin >> b;
-        cout << "n = ";
-        cin >> n;
+
+    while (true) {
+
+        cout << "Introduceti limita a: ";
+
+        if (!(cin >> a)) {
+            cout << "Eroare! Introduceti un numar.\n";
+            cin.clear();
+            cin.ignore(10000, '\n');
+            continue;
+        }
+
+        cout << "Introduceti limita b: ";
+
+        if (!(cin >> b)) {
+            cout << "Eroare! Introduceti un numar.\n";
+            cin.clear();
+            cin.ignore(10000, '\n');
+            continue;
+        }
+
+        cout << "Introduceti numarul de diviziuni n: ";
+
+        if (!(cin >> n)) {
+            cout << "Eroare! Introduceti un numar intreg.\n";
+            cin.clear();
+            cin.ignore(10000, '\n');
+            continue;
+        }
+
+        if (a >= b || n <= 0) {
+            cout << "Date incorecte! Incercati din nou.\n";
+            continue;
+        }
+
+        break;
     }
 }
 // Calculul integralei prin regula trapezelor
