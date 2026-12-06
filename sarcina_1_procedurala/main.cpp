@@ -1,5 +1,6 @@
 #include <iostream>
 #include <iomanip>
+#include <cmath>
 using namespace std;
 // Functia matematica
 double f(double x) {
@@ -41,7 +42,6 @@ void citeste_date(double &a, double &b, int &n) {
             cout << "Date incorecte! Incercati din nou.\n";
             continue;
         }
-
         break;
     }
 }
@@ -55,20 +55,28 @@ double integrala_trapeze(double a, double b, int n) {
     }
     return h * suma;
 }
-// Afisarea rezultatelor
+// Afisarea rezultatelor si compararea cu valoarea exacta
 void afiseaza_rezultat(double a, double b, int n) {
+    double exacta = integrala_exacta(a, b);
+
     cout << "\nRezultatele integrarii:\n";
-    cout << "----------------------------------\n";
-    cout << fixed << setprecision(8);
+    cout << "Valoarea exacta: " << fixed << setprecision(8)
+         << exacta << endl;
+
+    cout << "---------------------------------------------\n";
+
     for (int i = 0; i < 5; i++) {
+        double aproximativa = integrala_trapeze(a, b, n);
+        double eroare = abs(exacta - aproximativa);
+
         cout << "n = " << n
-             << " -> Integrala = "
-             << integrala_trapeze(a, b, n)
-             << endl;
+             << " | Aproximare = " << aproximativa
+             << " | Eroare = " << eroare << endl;
 
         n *= 2;
     }
-    cout << "----------------------------------\n";
+
+    cout << "---------------------------------------------\n";
 }
 // Functia principala
 int main() {
