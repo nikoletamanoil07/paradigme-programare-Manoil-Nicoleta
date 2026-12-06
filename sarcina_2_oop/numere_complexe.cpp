@@ -33,3 +33,11 @@ int main() {
             a * alt.b + b * alt.a
         );
     }
+        void afisare() {
+        cout << a;
+        if (b >= 0)
+            cout << " + " << b << "i";
+        else
+            cout << " - " << -b << "i";
+        cout << endl;
+    }
