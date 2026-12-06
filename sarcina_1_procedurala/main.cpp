@@ -6,6 +6,10 @@ using namespace std;
 double f(double x) {
     return x * x;
 }
+// Calculul valorii exacte a integralei
+double integrala_exacta(double a, double b) {
+    return (b * b * b - a * a * a) / 3.0;
+}
 // Citirea si validarea datelor
 void citeste_date(double &a, double &b, int &n) {
 
